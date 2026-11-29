@@ -29,7 +29,8 @@ jobs:
       - name: Mise a jour de Next.js
         run: |
           npm install next@^16.4.5 eslint-config-next@^16.4.5
-          npm audit fix
+          # Les alertes sans correctif amont ne bloquent pas : elles figurent dans le rapport.
+          npm audit fix || echo "Certaines alertes n ont pas encore de correctif amont."
 
       - name: Rapport d'audit
         run: npm audit || true
